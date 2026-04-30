@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BigHug — Opioid Prevention & Education</title>
+<meta name="description" content="BigHug empowers the Bellevue Korean School community with education, resources, and support to prevent opioid misuse and save lives." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #ec3c6b;
+  --pink-dark: #c8295a;
+  --pink-light: #f9e8ee;
+  --white: #ffffff;
+  --off-white: #f8f8f8;
+  --light-gray: #f2f2f2;
+  --mid-gray: #e0e0e0;
+  --text: #2a2a2a;
+  --text-muted: #666;
+  --text-light: #999;
+  --border: #e5e5e5;
+  --radius: 6px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.08);
+  --shadow-hover: 0 6px 28px rgba(0,0,0,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.65;
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+a { color: var(--pink); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--pink-dark); }
+
+img { max-width: 100%; display: block; }
+
+/* ===== Reusable Buttons ===== */
+.btn-pink, .btn-outline-white, .btn-white {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.8rem;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all .25s ease;
+  text-align: center;
+}
+.btn-pink {
+  background: var(--pink);
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(236,60,107,.35);
+}
+.btn-pink:hover {
+  background: var(--pink-dark);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(236,60,107,.45);
+}
+.btn-outline-white {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255,255,255,.5);
+}
+.btn-outline-white:hover {
+  background: rgba(255,255,255,.12);
+  color: var(--white);
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.85);
+}
+.btn-white {
+  background: var(--white);
+  color: var(--pink);
+}
+.btn-white:hover {
+  color: var(--pink-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0,0,0,.15);
+}
+
+/* ===== Reveal animations ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Emergency Bar ===== */
+.emergency-bar {
+  background: #1a1a2e;
+  color: rgba(255,255,255,.9);
+  font-size: 0.86rem;
+  text-align: center;
+  padding: 0.55rem 1rem;
+  font-family: 'Open Sans', sans-serif;
+}
+.emergency-bar a {
+  color: var(--pink);
+  font-weight: 700;
+  margin: 0 0.15rem;
+}
+.emergency-bar .sep { color: rgba(255,255,255,.35); margin: 0 0.5rem; }
+
+/* ===== Top Announcement Bar ===== */
+.announcement-bar {
+  background: var(--pink);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-align: center;
+  padding: 0.55rem 1rem;
+}
+.announcement-bar a {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+  margin-left: 0.4rem;
+}
+
+/* ===== Sticky Navigation ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  box-shadow: var(--shadow);
+  height: 72px;
+  display: flex;
+  align-items: center;
+}
+.nav-inner {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--pink);
+  letter-spacing: .02em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+.nav-links a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: color .2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--pink);
+}
+.nav-links a.nav-cta {
+  background: var(--pink);
+  color: var(--white);
+  padding: 0.7rem 1.2rem;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(236,60,107,.3);
+}
+.nav-links a.nav-cta:hover {
+  background: var(--pink-dark);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: var(--text);
+  border-radius: 2px;
+}
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav .close-btn {
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--text);
+  line-height: 1;
+}
+.mobile-nav nav {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.mobile-nav nav a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text);
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-nav nav a:last-child { border-bottom: none; }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 5rem 2rem 4rem;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(236,60,107,.18), transparent 60%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  z-index: 1;
+}
+.eyebrow-pill {
+  display: inline-block;
+  background: rgba(236,60,107,.12);
+  border: 1px solid rgba(236,60,107,.4);
+  color: var(--pink);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.1rem;
+  border-radius: 30px;
+  margin-bottom: 1.6rem;
+}
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  color: var(--white);
+  margin-bottom: 1.4rem;
+  line-height: 1.15;
+}
+.hero p.lead {
+  font-size: 1.05rem;
+  opacity: .85;
+  max-width: 600px;
+  margin: 0 auto 2.4rem;
+  line-height: 1.7;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.hero-stats .stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  color: var(--pink);
+  line-height: 1;
+  margin-bottom: 0.45rem;
+}
+.hero-stats .stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  opacity: .7;
+  max-width: 180px;
+  margin: 0 auto;
+}
+
+/* ===== Section base ===== */
+section { scroll-margin-top: 80px; }
+.section-padding { padding: 5rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  margin-bottom: 0.6rem;
+  text-align: center;
+}
+.section-title span { color: var(--pink); }
+.section-divider {
+  width: 50px;
+  height: 4px;
+  background: var(--pink);
+  margin: 0 auto 2rem;
+  border-radius: 2px;
+}
+.section-subtitle {
+  text-align: center;
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  line-height: 1.7;
+}
+
+/* ===== About / Mission ===== */
+.about-section { background: var(--white); }
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.mission-grid h3.mission-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--text);
+  margin-bottom: 1.4rem;
+  line-height: 1.4;
+}
+.mission-grid p { margin-bottom: 1.1rem; color: var(--text-muted); line-height: 1.75; }
+.mission-stats {
+  background: var(--light-gray);
+  border-radius: 8px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.stat-card {
+  background: var(--white);
+  border-left: 4px solid var(--pink);
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1.5rem;
+  border-radius: 4px;
+}
+.stat-card .num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: var(--pink);
+  margin-bottom: 0.25rem;
+  line-height: 1.1;
+}
+.stat-card .desc { font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+.stat-card .source { font-size: 0.82rem; color: var(--text-light); font-style: italic; }
+
+/* ===== Opioid Info Section ===== */
+.opioid-info { background: var(--off-white); }
+.info-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--pink);
+  border-radius: 8px;
+  padding: 1.8rem;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.info-card .icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+}
+.info-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 0.9rem;
+  color: var(--text);
+}
+.info-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.info-card ul {
+  list-style: none;
+  margin-bottom: 1rem;
+}
+.info-card ul li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 0.4rem;
+}
+.info-card ul li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--pink);
+  font-weight: 700;
+}
+.info-card .mono {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  background: var(--light-gray);
+  color: var(--text-muted);
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+.info-card .pink-cta {
+  display: block;
+  color: var(--pink);
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+}
+
+.naloxone-block {
+  background: var(--white);
+  border: 2px solid var(--pink);
+  border-radius: 10px;
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.naloxone-block .nlx-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+.naloxone-block h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+  color: var(--text);
+}
+.naloxone-block p {
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+  line-height: 1.7;
+}
+.naloxone-block .nlx-links a {
+  display: inline-block;
+  margin-right: 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ===== Dark Facts Strip ===== */
+.facts-strip {
+  background: #1a1a2e;
+  color: var(--white);
+  padding: 4rem 2rem;
+}
+.facts-strip .section-title { color: var(--white); }
+.facts-strip .section-divider { background: var(--pink); }
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.fact-box {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: background .25s;
+}
+.fact-box:hover { background: rgba(255,255,255,.08); }
+.fact-box .icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+.fact-box .label {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--pink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 0.7rem;
+}
+.fact-box .text {
+  font-size: 0.84rem;
+  color: rgba(255,255,255,.65);
+  line-height: 1.7;
+}
+
+/* ===== Programs / Resources Section ===== */
+.programs-section { background: var(--white); }
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.program-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.8rem;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.program-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.program-card .pgm-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--pink);
+  margin-bottom: 0.7rem;
+}
+.program-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: var(--text);
+}
+.program-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.program-card .ph {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 0.8rem;
+  font-style: italic;
+}
+.program-card .arrow-link {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--pink);
+}
+.program-card .arrow-link:hover { color: var(--pink-dark); }
+
+/* ===== Competition Section ===== */
+.competition-section {
+  background: linear-gradient(135deg, #ec3c6b 0%, #c8295a 100%);
+  color: var(--white);
+  padding: 5rem 2rem;
+}
+.competition-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.competition-left .eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  opacity: .7;
+  margin-bottom: 1rem;
+}
+.competition-left h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--white);
+  margin-bottom: 1.4rem;
+  line-height: 1.2;
+}
+.competition-left p {
+  font-size: 1rem;
+  line-height: 1.75;
+  opacity: .92;
+  margin-bottom: 1.1rem;
+}
+.prize-box {
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.6rem 0 1.8rem;
+  display: inline-block;
+}
+.prize-box .prize-amount {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 2.4rem;
+  color: var(--white);
+  line-height: 1;
+}
+.prize-box .prize-label {
+  font-size: 0.85rem;
+  opacity: .9;
+  margin-top: 0.3rem;
+}
+.competition-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.comp-box {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+.comp-box h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.comp-box ul {
+  list-style: none;
+}
+.comp-box ul li {
+  padding-left: 1.6rem;
+  position: relative;
+  font-size: 0.94rem;
+  margin-bottom: 0.55rem;
+  opacity: .95;
+  line-height: 1.6;
+}
+.comp-box ul li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* ===== Events Section ===== */
+.events-section { background: var(--off-white); }
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+.event-card {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.event-header {
+  padding: 1.4rem 1.5rem;
+  color: var(--white);
+}
+.event-header.pink { background: var(--pink); }
+.event-header.navy { background: #1a1a2e; }
+.event-header.amber { background: #b8721f; }
+.event-date {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  opacity: .9;
+  margin-bottom: 0.4rem;
+}
+.event-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--white);
+}
+.event-body {
+  padding: 1.4rem 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.event-meta {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 0.9rem;
+  font-weight: 600;
+}
+.event-body p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+  flex: 1;
+}
+.event-body .arrow-link {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--pink);
+}
+
+.seminar-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.seminar-left h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pink);
+  margin-bottom: 1.1rem;
+}
+.seminar-left p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+.audience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+}
+.audience-tags span {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: 0.45rem 0.95rem;
+  border-radius: 30px;
+}
+.learn-list {
+  background: var(--light-gray);
+  border-radius: 8px;
+  padding: 1.8rem;
+}
+.learn-list h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.learn-list ul { list-style: none; }
+.learn-list ul li {
+  padding: 0.55rem 0;
+  padding-left: 1.6rem;
+  position: relative;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+.learn-list ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+/* ===== Stats Banner ===== */
+.stats-banner {
+  background: var(--pink);
+  color: var(--white);
+  padding: 3.5rem 2rem;
+}
+.stats-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.stats-row .stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 2.8rem;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.stats-row .stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .92;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+/* ===== Stories Section ===== */
+.stories-section { background: var(--white); }
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.story-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.8rem;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.story-card .quote-mark {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  color: var(--pink);
+  opacity: .35;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.story-card blockquote {
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  margin-bottom: 1.4rem;
+}
+.story-card .author {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.story-card .role {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-top: 0.2rem;
+}
+.stories-cta {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* ===== Contact Section ===== */
+.contact-section { background: var(--off-white); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+.contact-left h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  line-height: 1.4;
+}
+.contact-left p.lead {
+  color: var(--text-muted);
+  margin-bottom: 1.8rem;
+  line-height: 1.75;
+}
+.contact-details {
+  list-style: none;
+  margin-bottom: 1.8rem;
+}
+.contact-details li {
+  padding: 0.6rem 0;
+  font-size: 0.98rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.contact-details a { font-weight: 600; }
+.helpline-box {
+  background: var(--pink-light);
+  border-left: 4px solid var(--pink);
+  padding: 1.3rem 1.5rem;
+  border-radius: 4px;
+}
+.helpline-box .label {
+  font-weight: 700;
+  color: var(--pink-dark);
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+}
+.helpline-box p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+.helpline-box a {
+  font-weight: 700;
+  color: var(--pink);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+}
+
+.contact-form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  border-radius: 8px;
+}
+.contact-form-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.3rem;
+  color: var(--text);
+}
+.contact-form-card form { display: flex; flex-direction: column; gap: 1rem; }
+.contact-form-card input,
+.contact-form-card select,
+.contact-form-card textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color .2s;
+}
+.contact-form-card input:focus,
+.contact-form-card select:focus,
+.contact-form-card textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(236,60,107,.12);
+}
+.contact-form-card textarea { resize: vertical; min-height: 100px; }
+.contact-form-card #sendBtn {
+  width: 100%;
+  border: none;
+  margin-top: 0.4rem;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: #111;
+  color: rgba(255,255,255,.7);
+  padding: 4rem 2rem 2rem;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--pink);
+  margin-bottom: 1rem;
+  letter-spacing: .02em;
+}
+.footer-brand p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  color: rgba(255,255,255,.6);
+}
+.footer-brand .meta {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,.4);
+}
+.footer-col h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+  margin-bottom: 1.1rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.55rem; }
+.footer-col ul li a {
+  color: rgba(255,255,255,.7);
+  font-size: 0.92rem;
+  transition: color .2s;
+}
+.footer-col ul li a:hover { color: var(--pink); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: rgba(255,255,255,.3);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  .mission-grid,
+  .competition-inner,
+  .seminar-block {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-stats { gap: 1.5rem; }
+  .stats-row { gap: 2rem; }
+  .naloxone-block {
+    flex-direction: column;
+  }
+  .footer-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+  .section-padding { padding: 3.5rem 1.25rem; }
+  .hero { padding: 3.5rem 1.25rem 3rem; }
+  .competition-section { padding: 3.5rem 1.25rem; }
+  .stats-banner { padding: 2.5rem 1.25rem; }
+  .stats-row .stat-num { font-size: 2.2rem; }
+  .hero-stats .stat-num { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Emergency Bar -->
+<div class="emergency-bar">
+  🚨 Emergency? Call <a href="tel:911">911</a>
+  <span class="sep">|</span>
+  Mental Health Crisis: <a href="tel:988">988 Lifeline</a>
+  <span class="sep">|</span>
+  <a href="https://next.stopoverdose.org/en" target="_blank" rel="noopener">Get Free Naloxone (Narcan) →</a>
+</div>
+
+<!-- 2. Top Announcement Bar -->
+<div class="announcement-bar">
+  📢 New seminar added — May 29 at Meydenbauer Center.
+  <a href="#contact">Register Now →</a>
+</div>
+
+<!-- 3. Sticky Navigation -->
+<header class="navbar" id="home">
+  <div class="nav-inner">
+    <a href="#home" class="logo">BIGHUG</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#opioid-info">Opioids</a>
+      <a href="#programs">Resources</a>
+      <a href="#competition">Competition</a>
+      <a href="#events">Events</a>
+      <a href="#stories">Stories</a>
+      <a href="#contact" class="nav-cta">Contact Us</a>
+    </nav>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Mobile navigation">
+  <button class="close-btn" id="mobileClose" aria-label="Close menu">&times;</button>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#opioid-info">Opioids</a>
+    <a href="#programs">Resources</a>
+    <a href="#competition">Competition</a>
+    <a href="#events">Events</a>
+    <a href="#stories">Stories</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+</div>
+
+<!-- 4. Hero -->
+<section class="hero">
+  <div class="hero-inner reveal">
+    <div class="eyebrow-pill">🎗️ BELLEVUE KOREAN SCHOOL INITIATIVE</div>
+    <h1>Protecting Our Community from the <span style="color:var(--pink)">Opioid Crisis</span></h1>
+    <p class="lead">BigHug empowers the Bellevue Korean School community with education, resources, and support to prevent opioid misuse and save lives.</p>
+    <div class="hero-buttons">
+      <a href="#opioid-info" class="btn-pink">Learn More About Opioids →</a>
+      <a href="#competition" class="btn-outline-white">Join the Competition →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">80,000+</div>
+        <div class="stat-label">Americans Die from Opioids Annually</div>
+      </div>
+      <div>
+        <div class="stat-num">6x</div>
+        <div class="stat-label">Increase in Synthetic Opioid Deaths Since 2015</div>
+      </div>
+      <div>
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Of Communities Underserved in Prevention Ed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. About / Mission -->
+<section id="about" class="about-section section-padding">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Our <span>Mission</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="mission-grid">
+      <div class="reveal">
+        <h3 class="mission-subtitle">We exist to close the education gap around opioid prevention in immigrant and Korean American communities.</h3>
+        <p>BigHug was founded to address a critical gap in opioid prevention education within the Bellevue Korean School community. We believe that culturally relevant, accessible education is the most powerful tool we have.</p>
+        <p>We offer free seminars, digital media competitions, and community storytelling initiatives. Our programs are designed to be engaging, evidence-based, and accessible to both English and Korean speakers.</p>
+        <p>We partner with local healthcare professionals, schools, and community organizations to ensure our resources are accurate, up-to-date, and impactful.</p>
+      </div>
+      <div class="mission-stats reveal">
+        <div class="stat-card">
+          <div class="num">107,500+</div>
+          <div class="desc">Drug overdose deaths in the US in 2023</div>
+          <div class="source">Source: CDC, 2024 provisional data</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">1 in 3</div>
+          <div class="desc">Adults know someone affected by opioid addiction</div>
+          <div class="source">Korean Americans face unique cultural barriers to seeking help</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">Free</div>
+          <div class="desc">Naloxone (Narcan) available in Washington State</div>
+          <div class="source">Available without prescription at most pharmacies + via mail</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Opioid Information Section -->
+<section id="opioid-info" class="opioid-info section-padding">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Understanding <span>Opioids</span></h2>
+    <div class="section-divider reveal"></div>
+    <p class="section-subtitle reveal">Knowledge is the first line of defense. Learn what opioids are, how they work, and what you can do to prevent addiction and overdose.</p>
+
+    <div class="info-cards-grid">
+      <div class="info-card reveal">
+        <div class="icon">💊</div>
+        <h3>What Are Opioids?</h3>
+        <p>Opioids are a class of drugs that include both prescription pain relievers and illegal substances. They bind to receptors in the brain and body to reduce pain — but carry a high risk of dependence.</p>
+        <ul>
+          <li>Prescription: oxycodone, hydrocodone, morphine</li>
+          <li>Illegal: heroin</li>
+          <li>Synthetic: fentanyl, carfentanil</li>
+        </ul>
+        <span class="mono">C₁₈H₂₁NO₃ — morphine base structure</span>
+      </div>
+
+      <div class="info-card reveal">
+        <div class="icon">⚠️</div>
+        <h3>Signs of Overdose</h3>
+        <p>Recognizing an overdose is critical. Call 911 immediately if you see:</p>
+        <ul>
+          <li>Slow/shallow/stopped breathing</li>
+          <li>Blue or purple lips and fingertips</li>
+          <li>Unresponsive or unconscious</li>
+          <li>Gurgling or choking sounds</li>
+          <li>Pinpoint (very small) pupils</li>
+          <li>Limp body</li>
+        </ul>
+        <span class="pink-cta">→ Call 911 immediately. Do not leave them alone.</span>
+      </div>
+
+      <div class="info-card reveal">
+        <div class="icon">🧠</div>
+        <h3>How Addiction Develops</h3>
+        <p>Opioids trigger a surge of dopamine that creates intense euphoria. With repeated use, the brain adapts and needs more of the drug to feel normal — this is the cycle of dependence.</p>
+        <ul>
+          <li>Physical dependence can begin in days</li>
+          <li>Withdrawal symptoms are severe</li>
+          <li>Stigma prevents many from seeking help</li>
+          <li>Recovery is possible with proper support</li>
+        </ul>
+      </div>
+
+      <div class="info-card reveal">
+        <div class="icon">💉</div>
+        <h3>Fentanyl & Synthetic Opioids</h3>
+        <p>Fentanyl is 50–100x more potent than morphine. Just 2 milligrams — the size of a few grains of salt — can be lethal.</p>
+        <ul>
+          <li>Found in counterfeit pills and street drugs</li>
+          <li>Cannot be seen, smelled, or tasted</li>
+          <li>Fentanyl test strips can save lives</li>
+          <li>Never take pills not prescribed to you</li>
+        </ul>
+        <span class="mono">C₂₂H₂₈N₂O — fentanyl structure</span>
+      </div>
+
+      <div class="info-card reveal">
+        <div class="icon">🛑</div>
+        <h3>Prevention Strategies</h3>
+        <p>Prevention starts with education and open conversations. The most protective factor is a supportive, informed community.</p>
+        <ul>
+          <li>Talk openly with family about drug risks</li>
+          <li>Properly store and dispose of medications</li>
+          <li>Never share prescriptions</li>
+          <li>Know where to get Naloxone</li>
+          <li>Use the 988 crisis line if needed</li>
+        </ul>
+      </div>
+
+      <div class="info-card reveal">
+        <div class="icon">🌱</div>
+        <h3>Recovery & Resources</h3>
+        <p>Recovery is real and possible. Evidence-based treatments exist, and stigma should never be a barrier to getting help.</p>
+        <ul>
+          <li>Medication-Assisted Treatment (MAT)</li>
+          <li>Behavioral counseling and therapy</li>
+          <li>Peer support and community groups</li>
+          <li>SAMHSA helpline: 1-800-662-4357</li>
+          <li>Washington State recovery resources</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="naloxone-block reveal">
+      <div class="nlx-icon">💉</div>
+      <div>
+        <h3>Naloxone (Narcan) Can Reverse an Opioid Overdose</h3>
+        <p>Naloxone is a safe, life-saving medication that rapidly reverses an opioid overdose. In Washington State, it is available without a prescription. Everyone should know how to use it.</p>
+        <div class="nlx-links">
+          <a href="https://nida.nih.gov/publications/drugfacts/naloxone" target="_blank" rel="noopener">How to Administer Naloxone (NIDA) →</a>
+          <a href="https://nextdistro.org/" target="_blank" rel="noopener">Get Free Naloxone by Mail →</a>
+          <a href="https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/150-127-StatewideStandingOrderToDispenseNaloxone.pdf" target="_blank" rel="noopener">WA Standing Order (PDF) →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Dark Facts Strip -->
+<section class="facts-strip">
+  <h2 class="section-title reveal">The Crisis <span style="color:var(--pink)">By the Numbers</span></h2>
+  <div class="section-divider reveal"></div>
+  <div class="facts-grid">
+    <div class="fact-box reveal">
+      <div class="icon">🇺🇸</div>
+      <div class="label">National Scale</div>
+      <div class="text">Over 80,000 Americans die from opioid-related overdoses each year — more than car accidents and gun violence combined.</div>
+    </div>
+    <div class="fact-box reveal">
+      <div class="icon">💊</div>
+      <div class="label">Prescription Gateway</div>
+      <div class="text">More than 60% of people who misuse opioids first obtained them from a friend, family member, or their own prescription.</div>
+    </div>
+    <div class="fact-box reveal">
+      <div class="icon">⚡</div>
+      <div class="label">Fentanyl Crisis</div>
+      <div class="text">Illicitly manufactured fentanyl now accounts for over 70% of all drug overdose deaths in the United States.</div>
+    </div>
+    <div class="fact-box reveal">
+      <div class="icon">🏘️</div>
+      <div class="label">Community Impact</div>
+      <div class="text">Opioid addiction costs the US over $1.5 trillion per year in healthcare, lost productivity, and criminal justice expenses.</div>
+    </div>
+    <div class="fact-box reveal">
+      <div class="icon">💉</div>
+      <div class="label">Naloxone Saves Lives</div>
+      <div class="text">Naloxone has reversed over 1 million overdoses since its introduction. Yet many communities still lack adequate access.</div>
+    </div>
+    <div class="fact-box reveal">
+      <div class="icon">🌏</div>
+      <div class="label">Cultural Barriers</div>
+      <div class="text">Asian American communities are significantly underrepresented in opioid treatment programs due to stigma and language barriers.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Prevention Resources -->
+<section id="programs" class="programs-section section-padding">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Prevention <span>Resources</span></h2>
+    <div class="section-divider reveal"></div>
+    <p class="section-subtitle reveal">Evidence-based tools, programs, and guides to protect yourself and your community from opioid misuse.</p>
+
+    <div class="programs-grid">
+      <div class="program-card reveal">
+        <div class="pgm-num">01</div>
+        <h3>Opioid Education Workshops</h3>
+        <p>Interactive workshops for students, parents, and community members covering opioid risks, prevention strategies, and local resources.</p>
+        <a href="#contact" class="arrow-link">Learn More →</a>
+      </div>
+      <div class="program-card reveal">
+        <div class="pgm-num">02</div>
+        <h3>Naloxone (Narcan) Training</h3>
+        <p>Hands-on demonstrations and step-by-step instruction for administering Naloxone in an emergency.</p>
+        <span class="ph">SAMHSA: 1-800-662-4357</span>
+        <a href="#contact" class="arrow-link">Get Trained →</a>
+      </div>
+      <div class="program-card reveal">
+        <div class="pgm-num">03</div>
+        <h3>Digital Media Competition</h3>
+        <p>Students create awareness content — videos, social posts, and graphics — to educate peers about opioid dangers.</p>
+        <a href="#competition" class="arrow-link">View Details →</a>
+      </div>
+      <div class="program-card reveal">
+        <div class="pgm-num">04</div>
+        <h3>Parent & Family Programs</h3>
+        <p>Culturally adapted resources for Korean American parents on recognizing risk factors and having prevention conversations at home.</p>
+        <a href="#contact" class="arrow-link">Access Resources →</a>
+      </div>
+      <div class="program-card reveal">
+        <div class="pgm-num">05</div>
+        <h3>Teen Peer Advocacy</h3>
+        <p>Train student advocates to spread evidence-based prevention messages within their schools and friend groups.</p>
+        <a href="#contact" class="arrow-link">Get Involved →</a>
+      </div>
+      <div class="program-card reveal">
+        <div class="pgm-num">06</div>
+        <h3>Community Story Sharing</h3>
+        <p>A safe, supported platform for community members to share personal experiences with opioids, addiction, and recovery.</p>
+        <a href="#contact" class="arrow-link">Share Your Story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Competition Section -->
+<section id="competition" class="competition-section">
+  <div class="competition-inner">
+    <div class="competition-left reveal">
+      <div class="eyebrow">🏆 STUDENT COMPETITION</div>
+      <h2>Digital Opioid Awareness Competition</h2>
+      <p>Create a short video, infographic, social media post, or digital campaign that educates your peers about opioid dangers. The best entries will be judged on reach, engagement, and factual accuracy.</p>
+      <p>Open to all Bellevue Korean School students. Share your work on Instagram, TikTok, YouTube, or any social platform. Use the hashtag #BigHugPrevents to be counted.</p>
+      <div class="prize-box">
+        <div class="prize-amount">$500</div>
+        <div class="prize-label">Cash prize for 1st Place Winner</div>
+      </div>
+      <div>
+        <a href="#contact" class="btn-white">Enter the Competition →</a>
+      </div>
+    </div>
+    <div class="competition-right reveal">
+      <div class="comp-box">
+        <h4>Content Requirements</h4>
+        <ul>
+          <li>Facts and statistics on opioids</li>
+          <li>Overdose prevention strategies</li>
+          <li>Signs of an overdose</li>
+          <li>How to access free Naloxone (Narcan)</li>
+        </ul>
+      </div>
+      <div class="comp-box">
+        <h4>Judged On</h4>
+        <ul>
+          <li>Total views on submitted content</li>
+          <li>Likes and community engagement</li>
+          <li>Shares and reach</li>
+          <li>Factual accuracy (strictly verified)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Events & Seminars -->
+<section id="events" class="events-section section-padding">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Events <span>& Seminars</span></h2>
+    <div class="section-divider reveal"></div>
+    <p class="section-subtitle reveal">Deepen your understanding of opioid prevention and community health through our upcoming seminars. Live Q&amp;A sessions ensure clarity and encourage active engagement.</p>
+
+    <div class="events-grid">
+      <div class="event-card reveal">
+        <div class="event-header pink">
+          <div class="event-date">Fri, May 29, 2026</div>
+          <div class="event-title">Innovative Opioid Prevention Seminar</div>
+        </div>
+        <div class="event-body">
+          <div class="event-meta">📍 Meydenbauer Center, Bellevue</div>
+          <p>Live seminar with in-depth presentations on opioid prevention, harm reduction strategies, and community resources. Includes a live Q&amp;A session for parents and volunteers.</p>
+          <a href="#contact" class="arrow-link">Buy Tickets →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal">
+        <div class="event-header navy">
+          <div class="event-date">Fri, May 29, 2026</div>
+          <div class="event-title">Digital Opioid Awareness Competition</div>
+        </div>
+        <div class="event-body">
+          <div class="event-meta">📍 Bellevue Public Library</div>
+          <p>Bellevue Korean School students present their digital media entries — videos, social posts, and educational content created to raise opioid awareness in the community.</p>
+          <a href="#contact" class="arrow-link">RSVP →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal">
+        <div class="event-header amber">
+          <div class="event-date">Fri, May 29, 2026</div>
+          <div class="event-title">Family Opioid Awareness Night</div>
+        </div>
+        <div class="event-body">
+          <div class="event-meta">📍 Bellevue Youth Theatre</div>
+          <p>An evening for families to learn together about opioid risks, how to recognize an overdose, Naloxone access, and available community support resources.</p>
+          <a href="#contact" class="arrow-link">RSVP →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="seminar-block">
+      <div class="seminar-left reveal">
+        <h3>About Our Seminars</h3>
+        <p>Our live seminars are built around interactive Q&amp;A formats so attendees can ask the questions most relevant to their families and communities. Every session is led by experienced prevention educators and community advocates.</p>
+        <p>We deliver each seminar with cultural relevance for Korean American families in mind — addressing language nuances, generational dynamics, and the specific stigma barriers that can prevent open conversations about substance use.</p>
+        <div class="audience-tags">
+          <span>Students</span>
+          <span>Parents</span>
+          <span>Volunteers</span>
+          <span>Bellevue Korean School</span>
+          <span>Community Members</span>
+        </div>
+      </div>
+      <div class="learn-list reveal">
+        <h4>What You'll Learn</h4>
+        <ul>
+          <li>What opioids are and how they affect the body</li>
+          <li>How to recognize the signs of an overdose</li>
+          <li>How to administer Naloxone (Narcan)</li>
+          <li>Washington State resources for prevention &amp; recovery</li>
+          <li>How to talk about opioids with family members</li>
+          <li>Community-specific risk factors and protective measures</li>
+          <li>Live Q&amp;A with prevention experts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Stats Banner -->
+<section class="stats-banner">
+  <div class="stats-row reveal">
+    <div>
+      <div class="stat-num">80,000+</div>
+      <div class="stat-label">Opioid Deaths Per Year in the US</div>
+    </div>
+    <div>
+      <div class="stat-num">6x</div>
+      <div class="stat-label">Rise in Synthetic Opioid Deaths</div>
+    </div>
+    <div>
+      <div class="stat-num">1M+</div>
+      <div class="stat-label">Overdoses Reversed by Naloxone</div>
+    </div>
+    <div>
+      <div class="stat-num">$1.5T</div>
+      <div class="stat-label">Annual Cost of Opioid Crisis in US</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Community Stories -->
+<section id="stories" class="stories-section section-padding">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Voices of the <span>Community</span></h2>
+    <div class="section-divider reveal"></div>
+    <p class="section-subtitle reveal">Personal experiences and perspectives from within the Bellevue Korean School community — including stories from immigrants who have been affected by opioids. Their voices matter.</p>
+
+    <div class="stories-grid">
+      <div class="story-card reveal">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>Finding a community that understands the struggle was the first step toward healing. BigHug provided the tools I needed to speak up and take action for my family.</blockquote>
+        <div class="author">Maximilian Kim</div>
+        <div class="role">Community Member</div>
+      </div>
+      <div class="story-card reveal">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>Education is the best prevention. I learned how to recognize the signs of an overdose before it was too late for someone in my family. This knowledge saved a life.</blockquote>
+        <div class="author">Aarav Park</div>
+        <div class="role">Student</div>
+      </div>
+      <div class="story-card reveal">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>Sharing my story helps others feel less alone. We are all part of a larger community that is fighting together for a healthier and safer future in Bellevue.</blockquote>
+        <div class="author">Maxim Lee</div>
+        <div class="role">Volunteer</div>
+      </div>
+      <div class="story-card reveal">
+        <div class="quote-mark">&ldquo;</div>
+        <blockquote>The seminars at BigHug were eye-opening. I now have a much better understanding of the resources available for my peers. I feel empowered to actually help.</blockquote>
+        <div class="author">Andrew Cho</div>
+        <div class="role">Student</div>
+      </div>
+    </div>
+
+    <div class="stories-cta reveal">
+      <a href="#contact" class="btn-pink">Share Your Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Contact Section -->
+<section id="contact" class="contact-section section-padding">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Get in <span>Touch</span></h2>
+    <div class="section-divider reveal"></div>
+
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <h3>Questions about our programs, the competition, or upcoming events? Want to share your story or volunteer with BigHug? We'd love to hear from you.</h3>
+        <ul class="contact-details">
+          <li>📧 <a href="mailto:info@bighug-prevents.org">info@bighug-prevents.org</a></li>
+          <li>📍 Bellevue, WA</li>
+          <li>🆘 Emergency: <a href="tel:911"><strong>911</strong></a> | Crisis: <a href="tel:988"><strong>988</strong></a></li>
+        </ul>
+        <div class="helpline-box">
+          <span class="label">SAMHSA National Helpline:</span>
+          <p>Free, confidential, 24/7 information on mental health and drug use disorders, prevention, and recovery.</p>
+          <a href="tel:18006624357">1-800-662-4357 →</a>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal">
+        <h3>Send Us a Message</h3>
+        <form onsubmit="event.preventDefault();">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email Address" required />
+          <select required>
+            <option value="">I'm interested in...</option>
+            <option>Joining the Competition</option>
+            <option>Attending a Seminar / Event</option>
+            <option>Sharing My Story</option>
+            <option>Volunteering with BigHug</option>
+            <option>General Information</option>
+          </select>
+          <textarea rows="4" placeholder="Your message..."></textarea>
+          <button type="submit" id="sendBtn" class="btn-pink">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>BIGHUG</h3>
+        <p>Empowering the Bellevue Korean School community with education, resources, and support to prevent opioid misuse and save lives.</p>
+        <div class="meta">Bellevue, WA | <a href="mailto:info@bighug-prevents.org">info@bighug-prevents.org</a></div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#opioid-info">Opioid Information</a></li>
+          <li><a href="#programs">Prevention Resources</a></li>
+          <li><a href="#competition">Competition</a></li>
+          <li><a href="#events">Events &amp; Seminars</a></li>
+          <li><a href="#stories">Community Stories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://nida.nih.gov/publications/drugfacts/naloxone" target="_blank" rel="noopener">Naloxone Info (NIDA)</a></li>
+          <li><a href="https://nextdistro.org/" target="_blank" rel="noopener">NEXT Distro</a></li>
+          <li><a href="https://www.samhsa.gov/" target="_blank" rel="noopener">SAMHSA</a></li>
+          <li><a href="https://www.hca.wa.gov/about-hca/programs-and-initiatives/behavioral-health-and-recovery/state-opioid-and-overdose-response-soor-plan" target="_blank" rel="noopener">WA Opioid Response</a></li>
+          <li><a href="https://doh.wa.gov/data-and-statistical-reports/washington-tracking-network-wtn/opioids/overdose-dashboard" target="_blank" rel="noopener">WA Overdose Dashboard</a></li>
+          <li><a href="https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs/150-127-StatewideStandingOrderToDispenseNaloxone.pdf" target="_blank" rel="noopener">WA Standing Order (PDF)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Emergency Help</h4>
+        <ul>
+          <li><a href="tel:911">Emergency: 911</a></li>
+          <li><a href="tel:988">Crisis Lifeline: 988</a></li>
+          <li><a href="tel:18006624357">SAMHSA: 1-800-662-4357</a></li>
+          <li><a href="https://next.stopoverdose.org/en" target="_blank" rel="noopener">Get Free Naloxone →</a></li>
+          <li><a href="mailto:info@bighug-prevents.org">Contact BigHug →</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; 2026 BigHug. All rights reserved.</div>
+      <div>Serving the Bellevue, WA community</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 1. Mobile nav toggle
+  var hamburger = document.getElementById('hamburgerBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  var mobileClose = document.getElementById('mobileClose');
+  var mobileLinks = mobileNav.querySelectorAll('a');
+
+  function closeMobile() { mobileNav.classList.remove('open'); }
+  function openMobile() { mobileNav.classList.add('open'); }
+
+  hamburger.addEventListener('click', openMobile);
+  mobileClose.addEventListener('click', closeMobile);
+  mobileLinks.forEach(function (a) { a.addEventListener('click', closeMobile); });
+
+  // 2. Scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  // 3. Active nav link on scroll
+  var sections = document.querySelectorAll('section[id]');
+  var navAnchors = document.querySelectorAll('#navLinks a');
+
+  function updateActive() {
+    var scrollY = window.pageYOffset;
+    var current = '';
+    sections.forEach(function (sec) {
+      if (scrollY >= sec.offsetTop - 100) {
+        current = sec.getAttribute('id');
+      }
+    });
+    navAnchors.forEach(function (a) {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) {
+        a.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+
+  // 4. Contact form button feedback
+  var sendBtn = document.getElementById('sendBtn');
+  if (sendBtn) {
+    var originalText = sendBtn.textContent;
+    var originalBg = '';
+    sendBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      sendBtn.textContent = 'Message Sent! ✓';
+      sendBtn.style.background = '#28a745';
+      sendBtn.style.boxShadow = '0 4px 14px rgba(40,167,69,.35)';
+      setTimeout(function () {
+        sendBtn.textContent = originalText;
+        sendBtn.style.background = originalBg;
+        sendBtn.style.boxShadow = '';
+      }, 3000);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
